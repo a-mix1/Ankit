@@ -1,203 +1,468 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./styles/main.css">
-    <link rel="stylesheet" href="./styles/navbar.css">
-    <link rel="stylesheet" href="./styles/hero.css">
-    <link rel="stylesheet" href="./styles/skills.css">
-    <link rel="stylesheet" href="./styles/projects.css">
-    <link rel="stylesheet" href="./styles/aboutme.css">
-    <link rel="stylesheet" href="./styles/contact.css">
-    <link rel="stylesheet" href="./styles/footer.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankit Mukherjee · Salesforce Developer</title>
+<meta name="claude:search" content="A Salesforce developer's portfolio styled like a CRM record page, with a highlights panel, a career path bar, related lists of case studies and technical notes, skills, certifications and an activity timeline, on a white page with a switch to dark mode. Each case study and note opens as its own record page. A search box filters everything.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300&display=swap" rel="stylesheet">
-    
-
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
-    <title>Ankit</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#fff;--card:#fff;--ink:#181818;--soft:#5c5c5c;
+--line:#e5e5e5;--brand:#0176d3;--brandd:#014486;--top:#fff;
+--chip:#f3f3f3;--ok:#2e844a;--warn:#a96404;--pathbg:#ecebea}
+:root[data-mode=dark]{color-scheme:dark;--bg:#0e1116;--card:#181c23;--ink:#eceef1;--soft:#9aa3ae;--line:#2a303a;--brand:#5bb0ff;--brandd:#0b5cab;--top:#151920;--chip:#232933;--ok:#3f9b5c;--warn:#f0b14a;--pathbg:#262c36}
+:root[data-mode=dark] .btn.pri{background:#0b5cab;border-color:#0b5cab}
+:root[data-mode=dark] .btn.pri:hover{background:#014486}
+:root[data-mode=dark] .badge.ok{color:#7fd69a}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{background:var(--bg)}
+.mode{flex:none;width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center}
+.mode:hover{background:var(--chip)}
+.mode svg{width:18px;height:18px}
+.mode .sun{display:none}
+:root[data-mode=dark] .mode .sun{display:block}
+:root[data-mode=dark] .mode .moon{display:none}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-    
-    <div class="navbar">
-        <div class="contents">
-            <div class="inside">
-                <a href="#hero">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-home"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                    <p>Home</p>
-                </a>
-                
-            </div>
-            <div class="inside">
-                <a href="#projects">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-kanban"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></svg>
-                    <p>Projects</p>
-                </a>
-            </div>
-            <div class="inside">
-                <a href="#about">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                    <p>About</p>
-                </a>
-            </div>
-        </div>
+
+<style>
+.gh{background:var(--top);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.gh .row{display:flex;align-items:center;gap:14px;padding:8px 16px;max-width:1280px;margin:0 auto}
+.logo{width:34px;height:34px;border-radius:8px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.srch{flex:1;max-width:560px;margin:0 auto;position:relative}
+.srch input{width:100%;font:inherit;font-size:16px;padding:8px 12px 8px 36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.srch svg{position:absolute;left:11px;top:50%;translate:0 -50%;width:16px;height:16px;color:var(--soft)}
+.res{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgb(0 0 0/.15);display:none;max-height:360px;overflow:auto}
+.res.on{display:block}
+.res a{display:block;padding:9px 14px;color:var(--ink);border-bottom:1px solid var(--line)}
+.res a:hover,.res a:focus{background:var(--chip);text-decoration:none}
+.res small{display:block;color:var(--soft);font-size:12.5px}
+.nav{display:flex;gap:2px;padding:0 16px;max-width:1280px;margin:0 auto;overflow-x:auto}
+.nav b{flex:none;font-weight:600;padding:12px 14px 12px 0;margin-right:10px;border-right:1px solid var(--line);white-space:nowrap}
+.nav a{flex:none;color:var(--ink);padding:12px 14px;border-bottom:3px solid transparent;white-space:nowrap}
+.nav a:hover{text-decoration:none;background:var(--chip)}
+.nav a.on{border-color:var(--brand);font-weight:600}
+</style>
+<header class="gh">
+  <div class="row">
+    <div class="logo" aria-hidden="true">AM</div>
+    <div class="srch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search case studies, notes and skills" aria-label="Search" autocomplete="off">
+      <div class="res" id="res" role="listbox"></div>
     </div>
-    
-    <div class="hero" id="hero">
-            <h1> Hi, I'm Ankit</h1>
-            <div class="location"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pinned"><path d="M18 8c0 4.5-6 9-6 9s-6-4.5-6-9a6 6 0 0 1 12 0"/><circle cx="12" cy="8" r="2"/><path d="M8.835 14H5a1 1 0 0 0-.9.7l-2 6c-.1.1-.1.2-.1.3 0 .6.4 1 1 1h18c.6 0 1-.4 1-1 0-.1 0-.2-.1-.3l-2-6a1 1 0 0 0-.9-.7h-3.835"/></svg> Kolkata, India</div>
-            <p>I'm a developer currently working at Pursuit Software</p>
-            <div class="sobuttons">
-                <div class="linkedin">
-                    <a href="https://www.linkedin.com/in/ankitmukherjeebiz/" target="_blank"><button>LinkedIN</button></a>
-                    
-                </div>
-                <div class="resume">
-                    <a href="resume/Ankit_Resume.pdf" download><button>Resume</button></a>      
-                </div>
-            </div>
-        
-            <div class="skills">
-                <p>Skills </p>
-                <div class="skillinside">
-                    <div class="skill">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original-wordmark.svg" />
-                    </div>
-                    <div class="skill">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original-wordmark.svg" />
-                    </div>
-                    <div class="skill">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/salesforce/salesforce-original.svg" />
-                     </div>
-                    
-                    <div class="skill">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original-wordmark.svg"/>
-                        
-                    </div>
-                    <div class="skill"> 
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original-wordmark.svg" />
-                    
-                    </div>
-                    <div class="skill">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" />
-                        
-                    </div>
-                    
-                 </div>
-            </div>
+    <button class="mode" id="mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+  <nav class="nav" aria-label="Sections">
+    <b>Portfolio</b>
+    <a href="#home" data-t="home">Home</a>
+    <a href="#cases" data-t="cases">Case studies</a>
+    <a href="#notes" data-t="notes">Notes</a>
+    <a href="#experience" data-t="experience">Experience</a>
+    <a href="#contact" data-t="contact">Contact</a>
+  </nav>
+</header>
+
+<style>
+main{max-width:1280px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 2px rgb(0 0 0/.04)}
+.hd{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.hd h2{font-size:15px;font-weight:600}
+.hd .ic{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#fff;flex:none}
+.hd .ic svg{width:16px;height:16px}
+.bd{padding:16px}
+.hl{padding:18px 20px}
+.hl .top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.av{width:56px;height:56px;border-radius:10px;background:#3a7f8f;color:#fff;display:grid;place-items:center;font-weight:700;font-size:22px;flex:none}
+.hl .obj{font-size:13px;color:var(--soft)}
+.hl h1{font-size:clamp(24px,4vw,32px);line-height:1.1;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;margin-left:auto}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--brand);padding:7px 16px;min-height:40px;display:inline-flex;align-items:center;font-weight:500}
+.btn:first-child{border-radius:8px 0 0 8px}.btn:last-child{border-radius:0 8px 8px 0}.btn+.btn{margin-left:-1px}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn:hover{text-decoration:none;background:var(--chip)}.btn.pri:hover{background:var(--brandd)}
+.flds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 24px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.f small{display:block;font-size:12.5px;color:var(--soft)}
+.f span{font-weight:500}
+.lede{margin-top:14px;font-size:16px;max-width:760px}
+@media(max-width:600px){.flds{grid-template-columns:repeat(2,minmax(0,1fr))}.btns{margin-left:0}}
+</style>
+
+<style>
+.path{display:flex;margin-top:16px;padding:14px 16px;gap:4px;overflow-x:auto}
+.st{flex:1 1 0;min-width:130px;background:var(--pathbg);color:var(--ink);padding:9px 14px 9px 24px;font-size:13.5px;font-weight:500;text-align:center;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);white-space:nowrap}
+.st:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);border-radius:20px 0 0 20px;padding-left:16px}
+.st:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,12px 50%);border-radius:0 20px 20px 0}
+.st.done{background:var(--ok);color:#fff}
+.st.cur{background:var(--brandd);color:#fff}
+.st small{display:block;font-weight:400;font-size:11.5px;opacity:.85}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.col{display:grid;gap:16px;align-content:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.tile:hover{text-decoration:none;border-color:var(--brand);box-shadow:0 2px 8px rgb(0 0 0/.08)}
+.tile h3{font-size:15.5px;font-weight:600;color:var(--brand);line-height:1.3}
+.tile p{font-size:14px;color:var(--soft);margin-top:6px}
+.tile dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px;margin-top:10px}
+.tile dt{color:var(--soft)}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:12px;background:var(--chip);color:var(--ink)}
+.badge.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.badge.wip{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.rl{list-style:none}
+.rl li{padding:10px 0;border-bottom:1px solid var(--line)}
+.rl li:last-child{border:0}
+.rl a{font-weight:600}
+.rl p{font-size:13.5px;color:var(--soft)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:13px;padding:3px 10px;border-radius:14px;background:var(--chip);border:1px solid var(--line)}
+.cert{display:flex;gap:10px;align-items:center;padding:6px 0}
+.cert i{width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-style:normal;flex:none}
+.cert i svg{width:16px;height:16px}
+.tl{list-style:none;position:relative}
+.tl li{position:relative;padding:0 0 16px 26px}
+.tl li::before{content:"";position:absolute;left:7px;top:18px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li::after{content:"";position:absolute;left:1px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--card);border:2px solid var(--brand)}
+.tl li.up::after{border-style:dashed}
+.tl small{display:block;color:var(--soft);font-size:12.5px}
+.tl b{font-weight:600;font-size:14px}
+.tl p{font-size:13.5px;color:var(--soft)}
+.about p+p{margin-top:10px}
+.mini{display:flex;gap:10px;align-items:flex-start}
+.mini .sq{width:30px;height:30px;border-radius:6px;background:#7f5eb3;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+</style>
+
+<style>
+.crumb{font-size:13px;color:var(--soft);margin-bottom:6px}
+.sec{margin-top:16px}
+.sec .bd p+p{margin-top:10px}
+.bd>ul:not(.rl):not(.tl){padding-left:22px}.bd>ul:not(.rl):not(.tl) li+li{margin-top:8px}.bd>p+p{margin-top:10px}
+.mets{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.met{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.met b{display:block;font-size:24px;font-weight:700;color:var(--brand);line-height:1.15}
+.met span{font-size:13.5px;color:var(--soft)}
+pre{background:#16202e;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 "JetBrains Mono",ui-monospace,monospace}
+.cap{font-size:12.5px;color:var(--soft);margin-top:6px}
+.diag{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.node{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg);font-size:13.5px}
+.node small{display:block;color:var(--soft);font-size:12px}
+.arr{color:var(--soft);font-weight:700}
+.toast{position:fixed;left:50%;top:16px;translate:-50% calc(-100% - 40px);background:var(--ok);color:#fff;padding:12px 20px;border-radius:8px;font-weight:500;box-shadow:0 6px 20px rgb(0 0 0/.2);transition:translate .25s;z-index:20}
+.toast.on{translate:-50% 0}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:24px 16px 40px}
+</style>
+
+<main id="app"></main>
+<div class="toast" id="toast" role="status"></div>
+<footer>Built by Ankit Mukherjee. The layout borrows the look of a CRM record page; it is a personal site, not a Salesforce product.</footer>
+
+<script>
+{
+const S = {
+  name: "Ankit Mukherjee",
+  email: "ankitmukherjeebiz@gmail.com",
+  linkedin: "https://www.linkedin.com/in/ankitmukherjeebiz/",
+  github: "https://github.com/a-mix1/",
+  resume: "resume.pdf",
+  lede: "Salesforce developer who builds AI into the platform: Agentforce agents, Prompt Builder, and the Apex and LWC that hold them up. Main developer for three client orgs, from design to release.",
+  skills: ["Apex", "Batch, Queueable & Scheduled Apex", "LWC", "Aura", "Flow", "SOQL", "Agentforce", "Agent API", "Prompt Builder", "Experience Cloud", "Lightning Out", "REST APIs", "OAuth", "Named & External Credentials", "Custom Metadata", "Salesforce CLI", "Git"],
+  certs: ["Platform Developer I", "Agentforce Specialist"],
+  path: [
+    { t: "Trainee", s: "Pursuit Software · 2024", c: "done" },
+    { t: "Software Engineer", s: "Pursuit Software · 2024–2025", c: "done" },
+    { t: "Salesforce Developer", s: "Halsa Global · Nov 2025–now", c: "cur" },
+    { t: "Up next", s: "Enterprise go-live · Jan 2027", c: "" }
+  ],
+  jobs: [
+    { t: "Salesforce Developer", o: "Halsa Global", w: "Nov 2025 – now", n: "Main developer for three client orgs: two real-estate developers and an industrial manufacturer. Leading deployment for an enterprise go-live." },
+    { t: "Software Engineer", o: "Pursuit Software", w: "2024 – 2025", n: "Joined as a trainee. Built a Gemini-based chatbot proof of concept, redesigned a sharing model, and automated orders and pricing. Earned Platform Developer I in 2024." }
+  ],
+  activity: [
+    { d: "Jan 2027 (planned)", t: "Enterprise go-live", p: "Leading deployment and final enhancements for 12 departments.", up: true },
+    { d: "Dec 2026", t: "Leave sync scheduler in production", p: "Daily job keeps leave and lead assignment in sync." },
+    { d: "Oct 2026", t: "AI sales assistant in production", p: "Prompt Builder + LWC, typed or spoken notes." },
+    { d: "Sep 2026", t: "Site-visit wizard in production", p: "4-step LWC inside a screen flow." },
+    { d: "Aug 2026", t: "Tender approval in production", p: "Two-stage approval that creates the deal and the project." }
+  ],
+  about: [
+    "I live near Kolkata. I like making life simpler with software, and coding feels like solving puzzles.",
+    "Outside work I edit videos in Premiere Pro and After Effects, play football with friends, and spoil my cat Leo, who thinks he's a lion."
+  ],
+  side: [
+    { n: "GitSearch", l: "Search GitHub users with this React app", code: "https://github.com/a-mix1/GitSearch", live: "https://a-mix1.github.io/GitSearch/" },
+    { n: "MiniTune", l: "Switch audio across browser tabs, by voice too", code: "https://github.com/a-mix1/MiniTune", live: "https://a-mix1.github.io/Split/" },
+    { n: "HitDuck", l: "A silly game for when you're bored", code: "https://github.com/a-mix1/Hit-Duck-Game", live: "https://a-mix1.github.io/Hit-Duck-Game/" }
+  ],
+  cases: [
+    {
+      id: "website-chatbot", name: "Agentforce chatbot for a real-estate website",
+      line: "Answers buyers' questions from the official FAQs, captures them as leads and books site visits.",
+      client: "Real-estate developer", role: "Sole developer", status: "Built and tested", st: "wip",
+      stack: "Agentforce · Agent API · Apex · LWC · Lightning Out",
+      flow: [["Website visitor", "anonymous"], ["Chat LWC", "Lightning Out"], ["Apex gateway", "OAuth"], ["Agent API", "4 topics"], ["Apex actions", "FAQ, lead, visit"], ["Lead / Deal", "round robin"]],
+      problem: ["People browsed projects on the website and left without leaving details. First questions and visit bookings needed a call-back from pre-sales.", "The client wanted a chat that keeps visitors talking, captures them as a lead and lets them book a site visit on their own."],
+      did: ["Website visitors are anonymous, so they can't use an agent inside the org. I put an Apex gateway in between that talks to the agent through the Agent API over OAuth, and embedded the chat on the site with Lightning Out.", "Visitors are matched by phone to existing leads and deals, so returning customers don't become duplicates. Booking a visit moves the deal to site-visit scheduled, exactly like the sales team's own process.", "Brand-new leads can't be converted straight away because of a platform lock, so conversion runs in a Queueable that retries itself.", "It only answers from the official FAQ sheets, which a script turns into a 218-chunk knowledge base. Booking is handled by code, not the AI: day and time pickers, then an explicit confirmation.", "Questions it can't answer are logged, and a daily email sends them to marketing so the FAQs keep improving. Tested with 21 scripted conversations."],
+      nums: [["218", "FAQ chunks across 9 projects, its only source"], ["4", "agent topics: FAQ, enquiry, site visit, off-topic"], ["21", "scripted test conversations"]],
+      result: "Ready in the sandbox. Going live depends on the client's website and licensing decisions."
+    },
+    {
+      id: "sales-assistant", name: "AI assistant for sales reps",
+      line: "Reps type or say what happened on a call, and the lead or deal updates itself.",
+      client: "Real-estate developer", role: "Sole developer", status: "In production since Oct 2026", st: "ok",
+      stack: "Prompt Builder · Apex · LWC",
+      flow: [["Rep's note", "typed or spoken"], ["Chat LWC", "on Lead / Deal"], ["Prompt template", "returns JSON"], ["Pre-filled form", "standard record form"], ["Org's own flows", "tasks and events"]],
+      problem: ["Logging a follow-up or a site visit means filling several fields in the right order, and mistakes break follow-up counts and visit records.", "My own first version made it worse: it created activities outside the normal process, sometimes on the wrong record."],
+      did: ["Found 10 defects in that first version and rebuilt it around the org's own fields and flows instead of working around them.", "A prompt template turns \"call back Friday 4 pm, wants cost sheet\" into an action and field values, in English, Hindi or Bengali, typed or spoken. Plain commands skip the AI entirely.", "It shows a pre-filled standard record form, so validation and field security apply for free. Saving works exactly like a manual edit.", "I then rebuilt lead conversion inside the chat in Apex. It reuses the org's 4 conversion classes and rolls everything back if any step fails. That version is in testing."],
+      nums: [["10", "defects fixed from version one"], ["3", "languages, typed or spoken"], ["73% → 96%", "test coverage after a deploy failed on it"]],
+      result: "Live in production, so far switched on for admins. Rolling it out to the sales team is up to the client."
+    },
+    {
+      id: "enterprise-go-live", name: "Taking an enterprise CRM live across 12 departments",
+      line: "Sales for an industrial manufacturer, from tender to approved project.",
+      client: "Industrial manufacturer", role: "Owner of 5 modules", status: "Tender approval live; go-live Jan 2027", st: "wip",
+      stack: "Apex · LWC · Aura · Flow · Custom Metadata",
+      flow: [["Tender", "new"], ["Tender user", "accept / reject"], ["Head of dept", "approve"], ["Opportunity + Project", "created automatically"], ["Notifications", "right people"]],
+      problem: ["The client sells through tenders across 12 product departments, each with its own users. A tender has to pass two people before it becomes a deal and a project.", "Core steps like creating accounts, converting leads and creating opportunities ran as screen flows that had grown to dozens of versions, and users in more than one department hit dead ends."],
+      did: ["Built the two-stage tender approval: the tender user accepts or rejects, then the head of department approves, which creates the opportunity and the project and notifies the right people.", "Rebuilt account creation, lead conversion and opportunity creation as LWC + Apex, running alongside the original flows so the switch carries no risk.", "Moved department rules hard-coded in about 6 classes into one Custom Metadata service, and made user matching work for people in more than one department.", "Fixed problems only business users saw: Apex enforcing their own field access, a case-sensitive field list that never matched, and an inactive owner that made every tender for a product fail.", "Run the releases: I prepare and validate production packages, with back-out copies."],
+      nums: [["105 + 50", "UAT and production deploys in one month"], ["63/63", "tests passing on the production package"], ["12", "departments on one shared design"]],
+      result: "The tender approval has been live since Aug 2026. I'm leading deployment and the final enhancements for the full go-live, planned for end of January 2027."
+    },
+    {
+      id: "roster-and-leave", name: "Shift rosters and leave for a pre-sales team",
+      line: "Scheduling and leave that plug straight into lead assignment.",
+      client: "Real-estate developer", role: "Developer", status: "In production", st: "ok",
+      stack: "Batch, Queueable & Scheduled Apex · LWC · Flow",
+      flow: [["Admin wizard", "LWC"], ["Roster", "activated"], ["Batch Apex", "builds each day"], ["Leave approved", "trigger"], ["Lead assignment", "paused, then restored"]],
+      problem: ["Shifts were tracked in spreadsheets. Someone on leave could still show as available and keep getting leads.", "Response-time numbers counted raw clock time, so a lead that came in at night looked like a slow reply."],
+      did: ["Built the roster from scratch: weekly schedules, day-by-day assignments, weekly offs and an admin wizard to adjust them.", "Approved leave takes the person out of lead assignment for those days and puts them back afterwards. A daily scheduled job keeps it in sync.", "Saving a big roster or a long leave hit governor limits in production. I bulkified the code so it works whatever the team size.", "Two overlapping roster entries saved in the same transaction slip past any pre-save check, so a post-commit Queueable cleans them up.", "Rebuilt response-time tracking to count only shift hours, weekly offs and holidays."],
+      nums: [["~90 → 2", "SOQL queries per leave submission"], ["68% → 88%", "test coverage on that code"], ["24", "Apex classes, 7 custom objects, 12 validation rules"]],
+      result: "Leave and coverage now stay in sync automatically, and response times reflect actual working hours."
+    }
+  ],
+  notes: [
+    {
+      id: "note-set-contains", title: "Set.contains is case-sensitive, and it quietly broke a record lock",
+      line: "An allowed-fields list that never matched, plus formula fields that set off the lock on their own.", tags: "Apex · Triggers · Schema describe",
+      parts: [
+        ["The problem", "A trigger locks opportunities that sit under a parent project, except for a short list of fields users may still edit. Users editing those allowed fields were blocked anyway, and some records locked even when nobody had touched a protected field."],
+        ["Why it happened", "Two separate causes. Field names from the schema describe map are lowercase, but the allowed list was typed in mixed case, and Set.contains compares strings exactly. And formula fields recalculate whenever their source fields change, so they showed up as changed and tripped the lock."],
+        ["code", "// Before: never matches\nSet<String> allowed = new Set<String>{ 'Escalation_Reason__c' };\nallowed.contains('escalation_reason__c');   // false\n\n// After: one case on both sides, and skip formula fields\nSet<String> allowed = new Set<String>{ 'escalation_reason__c' };\nfor (String f : fieldMap.keySet()) {\n    if (fieldMap.get(f).getDescribe().isCalculated()) continue;\n    if (oldRec.get(f) != newRec.get(f) && !allowed.contains(f.toLowerCase())) {\n        newRec.addError('This opportunity is locked by its parent project.');\n    }\n}"],
+        ["The fix", "I stored the allowed list in lowercase, lowercased every name before comparing, and skipped calculated fields. I also moved the on/off switch into the org's shared trigger-switch service, so admins can turn the lock off without a deploy. Coverage on the handler went to 100%."],
+        ["The trade-off", "The allowed list is still in code, so adding a field needs a deploy. Custom Metadata would let admins change it, but the list rarely changes, and keeping it in code keeps it under test."]
+      ]
+    },
+    {
+      id: "note-bulkify", title: "From ~90 SOQL queries to 2: bulkifying a leave submission",
+      line: "Code that worked for one person and failed once a manager submitted leave for a whole team.", tags: "Apex · Governor limits · Bulkification",
+      parts: [
+        ["The problem", "Submitting leave for a team failed in production with 'Too many SOQL queries: 101'. It worked in testing, where we only ever submitted leave for one or two people."],
+        ["Why it happened", "The code looped over each person and ran its own queries inside the loop: their roster, their existing leave, their shift days. Somewhere past about 25 people the transaction crossed the limit of 100 queries."],
+        ["code", "// Before: queries inside the loop\nfor (Id userId : userIds) {\n    Roster__c r = [SELECT Id FROM Roster__c WHERE User__c = :userId LIMIT 1];\n    // ...more queries per user\n}\n\n// After: query once, decide in memory\nMap<Id, Roster__c> rosterByUser = new Map<Id, Roster__c>();\nfor (Roster__c r : [SELECT Id, User__c FROM Roster__c WHERE User__c IN :userIds]) {\n    rosterByUser.put(r.User__c, r);\n}\nfor (Id userId : userIds) {\n    Roster__c r = rosterByUser.get(userId);   // no query\n}"],
+        ["The fix", "I rewrote it in passes: collect every user and date first, query each object once with IN, build maps, decide in memory, then write all changes in one DML call. The same submission went from about 90 queries to 2, whatever the team size. Bulk tests took coverage from 68% to 88%."],
+        ["The trade-off", "The bulk version is harder to read than the loop, because the logic is spread across maps. I kept each pass in its own clearly named method so the next developer can follow it."]
+      ]
+    },
+    {
+      id: "note-race-condition", title: "A race condition a before-insert check can't catch",
+      line: "Why two overlapping roster entries slipped past validation, and the Queueable that cleans up after them.", tags: "Apex · Queueable · Data integrity",
+      parts: [
+        ["The problem", "A person must not be mapped to two rosters for the same dates. The trigger checked for overlaps before saving, yet overlapping mappings still appeared."],
+        ["Why it happened", "The before-insert check queries mappings that are already saved. When two overlapping mappings are inserted in the same transaction, neither is saved while the check runs, so each one passes."],
+        ["code", "// After insert: re-check once everything is committed\npublic class OverlapCleanup implements Queueable {\n    private Set<Id> userIds;\n    public OverlapCleanup(Set<Id> userIds) { this.userIds = userIds; }\n    public void execute(QueueableContext ctx) {\n        // query this user's mappings, oldest first;\n        // keep the earliest, flag any later overlap for review\n    }\n}"],
+        ["The fix", "I kept the fast pre-save check for the common case, and added a Queueable that runs after the records are committed. It looks at everything now saved, keeps the earliest mapping and flags the others for an admin to review."],
+        ["The trade-off", "For a short moment both overlapping mappings exist. I chose to flag rather than delete automatically, because deleting the wrong one would silently lose an admin's work."]
+      ]
+    }
+  ]
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ext = 'target="_blank" rel="noopener"';
+const I = {
+  case: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+  note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  time: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>'
+};
+const card = (title, color, icon, body, id = "") => `
+  <section class="card"${id ? ` id="${id}"` : ""}>
+    <div class="hd"><span class="ic" style="background:${color}">${icon}</span><h2>${title}</h2></div>
+    <div class="bd">${body}</div>
+  </section>`;
+
+function highlights() {
+  return `<section class="card hl">
+    <div class="top">
+      <div class="av" aria-hidden="true">AM</div>
+      <div><div class="obj">Salesforce Developer</div><h1>${esc(S.name)}</h1></div>
+      <div class="btns">
+        <button class="btn pri" id="mailBtn">Copy email</button>
+        <a class="btn" href="${esc(S.linkedin)}" ${ext}>LinkedIn</a>
+        <a class="btn" href="${esc(S.resume)}" ${ext}>Résumé</a>
+      </div>
     </div>
-
-    <div class="projects" id="projects">
-        <h1>Projects</h1>
-         <div class="project-grid"> 
-           
-            <div class="project">
-                    <img src="./images/giticon.jpg">
-                    <h1>GitSearch</h1>
-                    <p>Search for Github users using this react app</p>
-                    <div class="buttons">
-                        <a href="https://github.com/a-mix1/GitSearch" target="_blank">
-                        <button>Code</button>
-                        </a>
-                        <a href="https://a-mix1.github.io/GitSearch/" target="_blank">
-                        <button class="live">Live</button>
-                        </a>
-                    </div>
-                 
-             </div>
-
-             <div class="project">
-                    <img src="./images/audio1.jpg">
-                    <h1>MiniTune</h1>
-                    <p>Switch audio inputs across multiple tabs</p>
-                    <div class="buttons">
-                        <a href="https://github.com/a-mix1/MiniTune" target="_blank">
-                            <button>Code</button>
-                        </a> 
-                        <a href="https://a-mix1.github.io/Split/" target="_blank"> 
-                            <button class="live">Live</button>
-                        </a>
-                    </div>
-                 
-             </div>
-
-
-             <div class="project">
-                
-                    <img src="./images/fight1.jpg">
-                    <h1>HitDuck</h1>
-                    <p>Bored? Play this silly game</p>
-                    <div class="buttons">
-                        <a href="https://github.com/a-mix1/Hit-Duck-Game" target="_blank">
-                            <button>Code</button>
-                        </a>
-                        <a href="https://a-mix1.github.io/Hit-Duck-Game/" target="_blank">
-                            <button class="live">Live</button>
-                        </a>
-                    </div>
-                 
-             </div>
-            
-            
-         </div> 
+    <p class="lede">${esc(S.lede)}</p>
+    <div class="flds">
+      <div class="f"><small>Company</small><span>Halsa Global</span></div>
+      <div class="f"><small>Location</small><span>Kolkata, India</span></div>
+      <div class="f"><small>Experience</small><span>3 years</span></div>
+      <div class="f"><small>Certifications</small><span>${S.certs.length}</span></div>
+      <div class="f"><small>Focus</small><span>AI on Salesforce</span></div>
     </div>
+  </section>
+  <section class="card path" aria-label="Career path">
+    ${S.path.map(p => `<div class="st ${p.c}">${esc(p.t)}<small>${esc(p.s)}</small></div>`).join("")}
+  </section>`;
+}
 
-    <div class="aboutme" id="about">
-       
-        <h1>Who Am I?</h1>
-        
-        <div class="aboutcontent">
-            
-            <div class="img1">
-                <img class="cat" src="./images/computer.png">   
-            </div>
-            <div class="paragraph">
-                <p>
-                    I'm a recent graduate living near Kolkata, I'm interested in making life simpler using softwares. The logical thinking and creativity required in programming fascinate me. Coding is like a puzzle ,and I love solving puzzles !</p>
-                    
-                    <p>Apart from coding, I also have a keen interest in graphic design. I dabble quite a lot in Premiere Pro and After Effects to create visually engaging videos and animations. I started it during lockdown and now I absolutely love it. You can check out my <a href="https://bento.me/ankdes" class="bento1" target="_blank">designs</a> here.</p>
-                    
-                    <p>When I'm not pushing the keys on my keyboard , I am either playing football (not soccer) with my friends, or spoiling my cat leo (coz he thinks he is a lion)</p>
-                    
-                    <p>If you would like to learn more please feel free to <a href="https://bento.me/ankdev" class="bento2" target="_blank">click here</a>.</p>
-            </div>
+const caseTile = c => `<a class="tile" href="#${esc(c.id)}">
+  <h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>
+  <dl><dt>Client</dt><dd>${esc(c.client)}</dd><dt>Status</dt><dd><span class="badge ${c.st}">${esc(c.status)}</span></dd></dl></a>`;
+const noteItem = n => `<li><a href="#${esc(n.id)}">${esc(n.title)}</a><p>${esc(n.line)}</p></li>`;
 
-            
-        </div>   
-        
+function home() {
+  return highlights() + `
+  <div class="grid">
+    <div class="col">
+      ${card(`Case studies (${S.cases.length})`, "#0b827c", I.case, `<div class="tiles">${S.cases.map(caseTile).join("")}</div>`, "cases")}
+      ${card(`Notes (${S.notes.length})`, "#d46b08", I.note, `<p class="cap" style="margin:0 0 6px">Short write-ups of problems I've solved: what broke, why, and the fix.</p><ul class="rl">${S.notes.map(noteItem).join("")}</ul>`, "notes")}
+      ${card("Experience", "#3a7f8f", I.user, `<ul class="rl">${S.jobs.map(j => `<li><b>${esc(j.t)}</b> · ${esc(j.o)} <span class="badge">${esc(j.w)}</span><p style="margin-top:4px">${esc(j.n)}</p></li>`).join("")}</ul>`, "experience")}
     </div>
-
-    <div class="contactme">
-        <h1>Contact me</h1>
-        <div class="contactbox">
-            <div class="contentcontact">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                <p>ankitmukherjeebiz@gmail.com</p>
-            </div>
-        </div>
+    <div class="col">
+      ${card("Activity", "#5867e8", I.time, `<ul class="tl">${S.activity.map(a => `<li class="${a.up ? "up" : ""}"><small>${esc(a.d)}</small><b>${esc(a.t)}</b><p>${esc(a.p)}</p></li>`).join("")}</ul>`)}
+      ${card("Skills", "#0176d3", I.code, `<div class="pills">${S.skills.map(s => `<span class="pill">${esc(s)}</span>`).join("")}</div>`)}
+      ${card("Certifications", "#ba0517", I.star, S.certs.map(c => `<div class="cert"><i>${I.star}</i><span>Salesforce Certified ${esc(c)}</span></div>`).join(""))}
+      ${card(`Side projects (${S.side.length})`, "#7f5eb3", I.code, `<ul class="rl">${S.side.map(m => `<li class="mini"><span class="sq">${esc(m.n[0])}</span><div><b>${esc(m.n)}</b><p>${esc(m.l)}</p><p><a href="${esc(m.code)}" ${ext}>Code</a> · <a href="${esc(m.live)}" ${ext}>Live</a></p></div></li>`).join("")}</ul>`)}
+      ${card("About", "#3a7f8f", I.user, `<div class="about">${S.about.map(p => `<p>${esc(p)}</p>`).join("")}</div>`)}
+      ${card("Contact", "#2e844a", I.mail, `<p>Email <b>${esc(S.email)}</b></p><p class="cap">Based in India (IST). Always happy to talk Salesforce, Agentforce or an interesting problem.</p><p style="margin-top:10px"><button class="btn pri" id="mailBtn2" style="border-radius:8px">Copy email</button></p>`, "contact")}
     </div>
+  </div>`;
+}
 
-
-    <div class="footer">
-        <div class="icons">
-            <div class="svg1">
-                <a href="https://www.linkedin.com/in/ankitmukherjeebiz/" target="_blank">
-                    <svg class="socials" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                </a>
-            </div>
-            <div class="svg2">
-                <a href="https://github.com/a-mix1/" target="_blank">
-                    <svg class="socials" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-            </div>
-            
-        </div>
+function caseView(c) {
+  const i = S.cases.indexOf(c), nx = S.cases[(i + 1) % S.cases.length];
+  return `<div class="crumb"><a href="#cases">Case studies</a> › ${esc(c.name)}</div>
+  <section class="card hl">
+    <div class="top">
+      <div class="av" style="background:#0b827c" aria-hidden="true">${I.case.replace('<svg', '<svg width="26" height="26"')}</div>
+      <div><div class="obj">Case study</div><h1>${esc(c.name)}</h1></div>
     </div>
+    <p class="lede">${esc(c.line)}</p>
+    <div class="flds">
+      <div class="f"><small>Client</small><span>${esc(c.client)}</span></div>
+      <div class="f"><small>My role</small><span>${esc(c.role)}</span></div>
+      <div class="f"><small>Status</small><span class="badge ${c.st}">${esc(c.status)}</span></div>
+      <div class="f"><small>Built with</small><span>${esc(c.stack)}</span></div>
+    </div>
+  </section>
+  <div class="grid">
+    <div class="col">
+      <section class="card"><div class="hd"><h2>How it fits together</h2></div><div class="bd">
+        <div class="diag">${c.flow.map(([a, b], k) => `${k ? '<span class="arr" aria-hidden="true">→</span>' : ""}<div class="node">${esc(a)}<small>${esc(b)}</small></div>`).join("")}</div>
+        <p class="cap">Simplified architecture, generic names, no client data.</p></div></section>
+      <section class="card"><div class="hd"><h2>The problem</h2></div><div class="bd">${c.problem.map(p => `<p>${esc(p)}</p>`).join("")}</div></section>
+      <section class="card"><div class="hd"><h2>What I did</h2></div><div class="bd"><ul>${c.did.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div></section>
+    </div>
+    <div class="col">
+      <section class="card"><div class="hd"><h2>Results</h2></div><div class="bd"><div class="mets">${c.nums.map(([n, l]) => `<div class="met"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div><p style="margin-top:12px">${esc(c.result)}</p></div></section>
+      <section class="card"><div class="hd"><h2>Next case study</h2></div><div class="bd"><a href="#${esc(nx.id)}">${esc(nx.name)}</a></div></section>
+    </div>
+  </div>`;
+}
 
+function noteView(n) {
+  const i = S.notes.indexOf(n), nx = S.notes[(i + 1) % S.notes.length];
+  return `<div class="crumb"><a href="#notes">Notes</a> › ${esc(n.title)}</div>
+  <section class="card hl">
+    <div class="top">
+      <div class="av" style="background:#d46b08" aria-hidden="true">${I.note.replace('<svg', '<svg width="26" height="26"')}</div>
+      <div><div class="obj">Note · ${esc(n.tags)}</div><h1>${esc(n.title)}</h1></div>
+    </div>
+    <p class="lede">${esc(n.line)}</p>
+  </section>
+  <div class="grid"><div class="col">
+    ${n.parts.map(([h, t]) => h === "code"
+      ? `<section class="card"><div class="hd"><h2>Code</h2></div><div class="bd"><pre><code>${esc(t)}</code></pre><p class="cap">Simplified example, not client code.</p></div></section>`
+      : `<section class="card"><div class="hd"><h2>${esc(h)}</h2></div><div class="bd"><p>${esc(t)}</p></div></section>`).join("")}
+  </div><div class="col">
+    <section class="card"><div class="hd"><h2>Next note</h2></div><div class="bd"><a href="#${esc(nx.id)}">${esc(nx.title)}</a></div></section>
+  </div></div>`;
+}
+
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 2200); }
+async function copyMail() {
+  try { await navigator.clipboard.writeText(S.email); toast("Email copied"); }
+  catch { toast(S.email); }
+}
+
+const tabs = ["home", "cases", "notes", "experience", "contact"];
+function route() {
+  const h = location.hash.slice(1) || "home";
+  const c = S.cases.find(x => x.id === h), n = S.notes.find(x => x.id === h);
+  const app = $("#app");
+  if (c) app.innerHTML = caseView(c);
+  else if (n) app.innerHTML = noteView(n);
+  else app.innerHTML = home();
+  const tab = c ? "cases" : n ? "notes" : tabs.includes(h) ? h : "home";
+  document.querySelectorAll(".nav a").forEach(a => a.classList.toggle("on", a.dataset.t === tab));
+  document.querySelectorAll("#mailBtn,#mailBtn2").forEach(b => b.addEventListener("click", copyMail));
+  if (c || n || h === "home") window.scrollTo(0, 0);
+  else { const el = document.getElementById(h); if (el) el.scrollIntoView({ block: "start" }); }
+}
+
+const index = [
+  ...S.cases.map(c => ({ t: c.name, s: "Case study · " + c.stack, h: c.id, k: [c.name, c.line, c.stack, ...c.did].join(" ") })),
+  ...S.notes.map(n => ({ t: n.title, s: "Note · " + n.tags, h: n.id, k: [n.title, n.line, n.tags].join(" ") })),
+  ...S.skills.map(s => ({ t: s, s: "Skill", h: "home", k: s }))
+];
+const q = $("#q"), res = $("#res");
+q.addEventListener("input", () => {
+  const v = q.value.trim().toLowerCase();
+  if (!v) { res.classList.remove("on"); res.innerHTML = ""; return; }
+  const hits = index.filter(x => x.k.toLowerCase().includes(v)).slice(0, 8);
+  res.innerHTML = hits.length ? hits.map(x => `<a href="#${esc(x.h)}">${esc(x.t)}<small>${esc(x.s)}</small></a>`).join("") : `<a>No matches<small>Try Apex, Agentforce or Queueable</small></a>`;
+  res.classList.add("on");
+});
+res.addEventListener("click", () => { res.classList.remove("on"); q.value = ""; });
+document.addEventListener("click", e => { if (!e.target.closest(".srch")) res.classList.remove("on"); });
+q.addEventListener("keydown", e => { if (e.key === "Escape") { res.classList.remove("on"); q.blur(); } if (e.key === "Enter") { const a = res.querySelector("a[href]"); if (a) { location.hash = a.getAttribute("href"); res.classList.remove("on"); q.value = ""; } } });
+
+const modeBtn = $("#mode");
+function setMode(m, save) {
+  document.documentElement.dataset.mode = m;
+  const label = m === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  modeBtn.setAttribute("aria-label", label); modeBtn.title = label;
+  if (save) { try { localStorage.setItem("mode", m); } catch {} }
+}
+let savedMode = null; try { savedMode = localStorage.getItem("mode"); } catch {}
+setMode(savedMode === "dark" ? "dark" : "light", false);
+modeBtn.addEventListener("click", () => setMode(document.documentElement.dataset.mode === "dark" ? "light" : "dark", true));
+
+window.addEventListener("hashchange", route);
+route();
+}
+</script>
 </body>
 </html>
